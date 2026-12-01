@@ -1,4 +1,5 @@
 import { useContext, useEffect, useId, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Button from '../../../components/ui/Button/Button'
 import { VisitorContext } from '../../../context/VisitorContext'
 import { fetchReviews, publishReview, reviewLimits, reviewPageSize, reviewsAvailable } from '../../../data/reviews'
@@ -23,11 +24,30 @@ export default function ClientReviews() {
   const [moreStatus, setMoreStatus] = useState(null)
   const [attempt, setAttempt] = useState(0)
   const [status, setStatus] = useState(null)
+  const [confirmation, setConfirmation] = useState(null)
   const reviews = [...published, ...page.reviews.filter(review =>
     !published.some(item => item.id === review.id)
   )]
   const hasMore = reviews.length > visibleCount || Boolean(page.nextCursor)
   const isExpanded = visibleCount > reviewPageSize
+
+  useEffect(() => {
+    if (confirmation !== 'open') return
+
+    const timer = window.setTimeout(closeConfirmation, 1800)
+    function dismissOnEscape(event) {
+      if (event.key === 'Escape') closeConfirmation()
+    }
+    window.addEventListener('keydown', dismissOnEscape)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('keydown', dismissOnEscape)
+    }
+  }, [confirmation])
+
+  function closeConfirmation() {
+    setConfirmation(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : 'closing')
+  }
 
   useEffect(() => {
     if (!reviewRequested) return
@@ -106,7 +126,8 @@ export default function ClientReviews() {
       setPublished(current => [review, ...current])
       form.reset()
       setRating(0)
-      setStatus('submitted')
+      setStatus(null)
+      setConfirmation('open')
     } catch {
       setStatus('submitError')
     } finally {
@@ -147,7 +168,7 @@ export default function ClientReviews() {
       </form>
       <p className="client-reviews-status" role="status">{status ? text[status] : ''}</p>
       <p className="client-reviews-status" role="status">
-        {!reviewsAvailable ? text.unavailable
+        {!reviewsAvailable ? ''
           : moreStatus ? text[moreStatus]
           : initialLoad !== 'ready' ? text[initialLoad]
           : reviews.length === 0 ? text.noReviews : ''}
@@ -189,6 +210,24 @@ export default function ClientReviews() {
             </Button>
           )}
         </div>
+      )}
+      {confirmation && createPortal(
+        <div className="client-reviews-confirmation-layer" data-state={confirmation} onClick={event => {
+          if (event.target === event.currentTarget && confirmation === 'open') closeConfirmation()
+        }}>
+          <div
+            className={`client-reviews-confirmation ${confirmation === 'open' ? 'scale-in-tl' : 'scale-out-tl'}`}
+            role="status"
+            onAnimationEnd={event => {
+              if (event.animationName === 'scale-out-tl') setConfirmation(null)
+            }}
+          >
+            <span className="client-reviews-confirmation-check" aria-hidden="true">✓</span>
+            <span>{text.thankYou}</span>
+            <span>{text.thankYouDetail}</span>
+          </div>
+        </div>,
+        document.body
       )}
     </section>
   )
