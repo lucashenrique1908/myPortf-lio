@@ -78,6 +78,7 @@ export default {
     loading: 'Loading reviews...',
     noReviews: 'No reviews yet.',
     submitError: 'Unable to submit your review.',
+    configurationError: 'Review submissions are not configured yet.',
     loadError: 'Unable to load reviews.',
     nameError: 'Enter a name of up to 100 characters.',
     commentError: 'Enter a comment of up to 1,000 characters.',

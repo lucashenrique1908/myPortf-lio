@@ -52,8 +52,7 @@ export default function ClientReviews() {
   useEffect(() => {
     if (!reviewRequested) return
     const frame = requestAnimationFrame(() => {
-      const target = reviewsAvailable ? nameRef.current : sectionRef.current
-      target.focus({ preventScroll: true })
+      nameRef.current.focus({ preventScroll: true })
       sectionRef.current.scrollIntoView({
         block: 'start',
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
@@ -104,7 +103,11 @@ export default function ClientReviews() {
 
   async function submit(event) {
     event.preventDefault()
-    if (sendingRef.current || !reviewsAvailable) return
+    if (sendingRef.current) return
+    if (!reviewsAvailable) {
+      setStatus('configurationError')
+      return
+    }
     const form = event.currentTarget
     const data = new FormData(form)
     const name = data.get('name').trim()
@@ -139,7 +142,7 @@ export default function ClientReviews() {
     <section id="client-reviews" ref={sectionRef} tabIndex={-1} className="client-reviews" aria-labelledby={id + '-title'}>
       <h3 id={id + '-title'} className="text-h3">{text.title}</h3>
       <form className="contact-form client-reviews-form" onSubmit={submit} noValidate aria-labelledby={id + '-title'}>
-        <fieldset className="client-reviews-fields" disabled={!reviewsAvailable || status === 'submitting'}>
+        <fieldset className="client-reviews-fields" disabled={status === 'submitting'}>
           <div className="contact-field">
             <label htmlFor={id + '-name'}>{text.name}</label>
             <input ref={nameRef} id={id + '-name'} name="name" autoComplete="name" required maxLength={reviewLimits.name} />

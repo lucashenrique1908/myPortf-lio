@@ -1,5 +1,4 @@
 import { getApps, initializeApp } from 'firebase/app'
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check'
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore/lite'
 
 function configureFirestore() {
@@ -16,13 +15,6 @@ function configureFirestore() {
   if (existing) return getFirestore(existing)
 
   const app = initializeApp(config, 'portfolio-reviews')
-  const siteKey = env.VITE_FIREBASE_APPCHECK_SITE_KEY?.trim()
-  if (siteKey && !emulator) {
-    initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider(siteKey),
-      isTokenAutoRefreshEnabled: true,
-    })
-  }
   const db = getFirestore(app)
   if (emulator) connectFirestoreEmulator(db, '127.0.0.1', 8080)
   return db

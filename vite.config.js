@@ -5,6 +5,6 @@ export default defineConfig({
   plugins: [react()],
   base: '/myPortf-lio/',
   optimizeDeps: {
-    include: ['firebase/app', 'firebase/app-check', 'firebase/firestore/lite'],
+    include: ['firebase/app', 'firebase/firestore/lite'],
   },
 })

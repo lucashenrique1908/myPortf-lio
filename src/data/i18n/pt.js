@@ -46,6 +46,7 @@ export default {
     loading: 'Carregando avaliações...',
     noReviews: 'Ainda não existem avaliações.',
     submitError: 'Não foi possível enviar a avaliação.',
+    configurationError: 'O envio de avaliações ainda não está configurado.',
     loadError: 'Não foi possível carregar as avaliações.',
     nameError: 'Informe um nome com até 100 caracteres.',
     commentError: 'Escreva um comentário com até 1.000 caracteres.',
