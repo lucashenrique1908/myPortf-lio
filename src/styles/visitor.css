@@ -21,6 +21,11 @@
   gap: var(--space-sm);
 }
 
+.visitor-actions[aria-labelledby="visitor-heading"] > .button {
+  justify-content: center;
+  text-align: center;
+}
+
 .visitor-content h1:focus-visible {
   outline: 2px solid var(--color-text-primary);
   outline-offset: 4px;

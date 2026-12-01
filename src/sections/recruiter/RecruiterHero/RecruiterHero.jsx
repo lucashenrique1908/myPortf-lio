@@ -1,9 +1,9 @@
-import useLanguage from '../../../hooks/useLanguage'
+﻿import useLanguage from '../../../hooks/useLanguage'
 import { useEffect, useRef } from 'react'
 import Container from '../../../components/ui/Container/Container'
 import Button from '../../../components/ui/Button/Button'
 import { recruiterProfile } from '../../../data/recruiter'
-import profileImage from '../../../assets/images/profile.jpg'
+import profileImage from '../../../assets/profile.png'
 
 export default function RecruiterHero() {
   const { copy: { recruiterContent } } = useLanguage()

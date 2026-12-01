@@ -17,9 +17,20 @@ function readVisitorType() {
 
 export function VisitorProvider({ children }) {
   const [visitorType, setVisitorState] = useState(readVisitorType)
+  const [reviewRequested, setReviewRequested] = useState(false)
 
   function setVisitorType(value) {
     setVisitorState(normalizeVisitorType(value))
+    setReviewRequested(false)
+  }
+
+  function openReviews() {
+    setVisitorState('client')
+    setReviewRequested(true)
+  }
+
+  function consumeReviewRequest() {
+    setReviewRequested(false)
   }
 
   useEffect(() => {
@@ -35,7 +46,7 @@ export function VisitorProvider({ children }) {
   }, [visitorType])
 
   return (
-    <VisitorContext.Provider value={{ visitorType, setVisitorType }}>
+    <VisitorContext.Provider value={{ visitorType, setVisitorType, openReviews, reviewRequested, consumeReviewRequest }}>
       {children}
     </VisitorContext.Provider>
   )

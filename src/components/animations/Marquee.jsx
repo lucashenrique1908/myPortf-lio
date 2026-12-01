@@ -11,6 +11,9 @@ const marqueeItems = [
   'PostgreSQL',
   'GSAP',
   'Node.js',
+  'Google Cloud',
+  'Express.js',
+  'TypeORM',
 ]
 
 export default function Marquee() {

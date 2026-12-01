@@ -13,6 +13,11 @@ import gitfinder3 from '../assets/images/gitfinder3.png'
 import saas1 from '../assets/images/imgSAAS1.jpg'
 import saas2 from '../assets/images/ImgSAAS2.jpg'
 import saas3 from '../assets/images/ImgSAAS3.jpg'
+import potencializa from '../assets/images/potencializa.webp'
+import potencializa1 from '../assets/images/potencializa1.webp'
+import potencializa2 from '../assets/images/potencializa2.webp'
+import potencializa3 from '../assets/images/potencializa3.webp'
+import potencializa4 from '../assets/images/potencializa4.webp'
 
 // Campos não confirmados ficam vazios. Planejamento não representa entrega.
 // image: null ou { src, alt }; screenshots: array de { src, alt } reais.
@@ -51,6 +56,22 @@ export const developerProjects = [
 ]
 
 export const clientProjects = [
+  {
+    ...caseStudyDefaults,
+    id: 'potencializa', slug: 'potencializa', title: 'Potencializa',
+    category: 'Projeto real para cliente', clientType: 'Cliente',
+    summary: 'Plataforma para centralizar conteúdos de vídeo e redes sociais.',
+    description: 'Uma plataforma moderna que centraliza e apresenta conteúdos do YouTube e Instagram num só lugar, com atualização automática de vídeos e Reels. Desenvolvida para facilitar a divulgação de conteúdos, fortalecer a presença digital e proporcionar uma experiência simples e intuitiva aos visitantes.',
+    technologies: ['Google Cloud', 'Express.js', 'TypeORM'],
+    liveUrl: 'https://www.potencializavideos.com/', repositoryUrl: null,
+    screenshots: [
+      { src: potencializa4, alt: 'Página do projeto Potencializa - imagem 4' },
+      { src: potencializa3, alt: 'Página do projeto Potencializa - imagem 3' },
+      { src: potencializa2, alt: 'Página do projeto Potencializa - imagem 2' },
+      { src: potencializa1, alt: 'Página do projeto Potencializa - imagem 1' },
+      { src: potencializa, alt: 'Página inicial do projeto Potencializa' },
+    ],
+  },
   {
     ...caseStudyDefaults,
     id: 'medida-vibrante', slug: 'medida-vibrante', title: 'Medida Vibrante',

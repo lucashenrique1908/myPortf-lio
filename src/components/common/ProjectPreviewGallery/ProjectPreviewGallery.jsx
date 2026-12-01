@@ -4,7 +4,7 @@ import useLanguage from '../../../hooks/useLanguage'
 
 // Empty projects use clearly labelled layout slots, never invented screenshots.
 export default function ProjectPreviewGallery({ project, children }) {
-  const images = (project.screenshots ?? []).filter(image => image?.src && image?.alt?.trim()).slice(0, 3)
+  const images = (project.screenshots ?? []).filter(image => image?.src && image?.alt?.trim())
   return <PreviewPanel project={project} title={project.title} images={images.length ? images : [null, null, null]}>{children}</PreviewPanel>
 }
 

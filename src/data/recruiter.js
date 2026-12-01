@@ -45,5 +45,5 @@ export const techStack = [
   { id: 'core', title: 'Core Front-End', technologies: ['HTML', 'CSS', 'JavaScript', 'React', 'TypeScript', 'Tailwind CSS', 'GSAP'] },
   { id: 'web', title: 'React / Web', technologies: ['React Router', 'Context API', 'Axios', 'REST APIs', 'Next.js', 'Nest.js', 'TypeORM'] },
   { id: 'tools', title: 'Tools / Workflow', technologies: ['Git', 'GitHub', 'Vite', 'Jira'] },
-  { id: 'other', title: 'Outras tecnologias com experiência', technologies: ['Firebase', 'PostgreSQL', 'Docker', 'Node.js'] },
+  { id: 'other', title: 'Outras tecnologias com experiência', technologies: ['Firebase', 'PostgreSQL', 'Docker', 'Node.js', 'Google Cloud', 'Express.js'] },
 ]
