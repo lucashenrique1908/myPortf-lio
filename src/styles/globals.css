@@ -1,10 +1,10 @@
 html {
   font-size: 16px;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 body {
-  overflow-x: hidden;
-  min-width: 320px;
   min-height: 100vh;
 
   background: var(--color-background);
@@ -24,7 +24,7 @@ h3,
 h4,
 a,
 span {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 #root {

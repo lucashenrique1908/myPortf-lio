@@ -71,7 +71,6 @@
 
 .client-hero-title span {
   display: block;
-  white-space: nowrap;
 }
 
 .client-hero-introduction {
@@ -207,7 +206,7 @@
   object-fit: cover;
   object-position: center;
   justify-self: end;
-  transform: translateX(clamp(0px, 4vw, 4rem));
+  transform: translateX(min(4vw, var(--container-padding)));
 }
 
 .client-about-copy .text-h3 { line-height: var(--line-height-normal); }
@@ -226,21 +225,39 @@
 
 @media (max-width: 1023px) {
   .client-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .client-hero-portrait { justify-self: stretch; }
+  .client-hero-copy { text-align: center; }
+  .client-hero-introduction { align-items: center; justify-content: center; }
+  .client-actions { justify-content: center; }
+  .client-hero-portrait { max-width: 26.25rem; justify-self: center; }
+  .client-about-image,
+  .recruiter-about-image { transform: none; }
 }
 
 @media (max-width: 767px) {
   .client-process,
   .client-projects,
   .client-about-copy { grid-template-columns: minmax(0, 1fr); }
-  .client-about-image { height: auto; aspect-ratio: 3 / 4; transform: none; }
+  .client-about-image,
+  .recruiter-about-image { height: auto; aspect-ratio: 3 / 4; }
+  .client-hero-title { font-size: clamp(2rem, 9vw, 3.25rem); }
   .client-actions { flex-direction: column; align-items: stretch; }
-  .client-hero-introduction { align-items: stretch; flex-direction: column; }
-  .client-header .visitor-actions { flex-direction: row; width: 100%; }
-  .client-section-heading { margin-bottom: var(--space-md); }
+  .client-hero-introduction { flex-direction: column; }
+  .client-header-content { justify-content: center; }
+  .client-header .visitor-actions { flex-direction: row; justify-content: center; }
+  .client-section-heading { margin: 0 auto var(--space-md); text-align: center; }
+  .client-services-group { gap: var(--space-sm); padding-inline-end: var(--space-sm); }
+  .client-service-card {
+    flex-basis: min(17rem, calc(100vw - 2 * var(--container-padding) - var(--space-sm)));
+    min-height: auto;
+    padding: var(--space-md) var(--space-sm);
+    align-items: center;
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .client-experience * { transition: none; }
-  .client-services-track { animation: none; }
+  .client-services .client-services-track { width: 100%; animation: none; }
+  .client-services-group { display: grid; width: 100%; padding: 0; }
+  .client-services-group[aria-hidden="true"] { display: none; }
 }

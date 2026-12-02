@@ -11,6 +11,7 @@ import Resume from '../../../sections/recruiter/Resume/Resume'
 import RecruiterCTA from '../../../sections/recruiter/RecruiterCTA/RecruiterCTA'
 import AnimatedBrand from '../../animations/AnimatedBrand'
 import Marquee from '../../animations/Marquee'
+import ProfileCarousel from '../ProfileCarousel/ProfileCarousel'
 
 export default function RecruiterExperience() {
   return (
@@ -32,6 +33,7 @@ export default function RecruiterExperience() {
         <TechStack />
         <DevelopmentWorkflow />
         <Resume />
+        <ProfileCarousel />
         <RecruiterCTA />
       </main>
     </div>

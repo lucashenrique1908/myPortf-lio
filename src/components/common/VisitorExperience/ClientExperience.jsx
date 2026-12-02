@@ -8,6 +8,7 @@ import ClientProjects from '../../../sections/client/ClientProjects/ClientProjec
 import HowIWork from '../../../sections/client/HowIWork/HowIWork'
 import ClientAbout from '../../../sections/client/ClientAbout/ClientAbout'
 import ClientCTA from '../../../sections/client/ClientCTA/ClientCTA'
+import ProfileCarousel from '../ProfileCarousel/ProfileCarousel'
 
 export default function ClientExperience() {
   return (
@@ -26,6 +27,7 @@ export default function ClientExperience() {
         <ClientProjects />
         <HowIWork />
         <ClientAbout />
+        <ProfileCarousel />
         <ClientCTA />
       </main>
     </div>

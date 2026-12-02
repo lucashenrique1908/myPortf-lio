@@ -1,4 +1,5 @@
 import { useContext, useEffect, useId, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import useLanguage from '../../../hooks/useLanguage'
 import { contactConfig } from '../../../data/contact'
 import { contactLimits, createContactDestination, validateContact } from '../../../utils/contact'
@@ -109,7 +110,7 @@ export default function ContactForm() {
       </div>
       <div><Button type="submit">{text.submit}</Button></div>
       <p className="contact-status" role="status" aria-live="polite" aria-atomic="true">{status ? text[status] : ''}</p>
-      {showContactChoices && (
+      {showContactChoices && createPortal(
         <div className="contact-choice-backdrop" role="presentation" onMouseDown={event => event.target === event.currentTarget && closeContactChoices()}>
           <div className={'contact-choice' + (isClosing ? ' slide-out-fwd-center' : ' roll-in-left')} role="dialog" aria-modal="true" aria-labelledby={id + '-choice-title'}>
             <button className="contact-choice-close" type="button" onClick={closeContactChoices} aria-label={text.closeChoice}>×</button>
@@ -120,7 +121,8 @@ export default function ContactForm() {
               <Button type="button" onClick={() => chooseContact('whatsapp')}>WhatsApp</Button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </form>
   )

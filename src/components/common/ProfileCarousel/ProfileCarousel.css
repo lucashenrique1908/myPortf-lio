@@ -1,0 +1,62 @@
+.profile-carousel {
+  max-width: 58rem;
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.profile-carousel + .section[data-motion="contact"] {
+  border-top: 0;
+}
+
+.profile-carousel-track {
+  --profile-gap: clamp(0.5rem, 2vw, 1.25rem);
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--profile-gap)) / 3);
+  gap: var(--profile-gap);
+  margin-top: var(--space-sm);
+  padding-block: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.profile-carousel-slide {
+  display: block;
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.profile-carousel-slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(.42);
+  transform: scale(.93);
+  transition: filter var(--transition-normal), transform var(--transition-normal);
+}
+
+.profile-carousel-slide[data-active="true"] img,
+.profile-carousel-slide:focus-visible img {
+  filter: brightness(1);
+  transform: scale(1);
+}
+
+.profile-carousel :focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.profile-carousel-track:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-carousel-slide img { transition: none; }
+}

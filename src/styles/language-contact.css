@@ -48,10 +48,11 @@
 .contact-choice-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: var(--z-modal);
   display: grid;
-  place-items: center;
-  padding: var(--space-md);
+  place-items: safe center;
+  overflow: auto;
+  padding: var(--container-padding);
   background: rgba(0, 0, 0, 0.52);
 }
 .contact-choice {
@@ -59,13 +60,14 @@
   display: grid;
   gap: var(--space-sm);
   width: min(100%, 30rem);
-  padding: var(--space-md);
+  padding: clamp(1rem, 4vw, 2rem);
+  text-align: left;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   transform-origin: center;
   animation: roll-in-left 2s ease-out both;
 }
-.contact-choice h4 { color: var(--color-text-primary); }
+.contact-choice h4 { padding-inline-end: 2rem; color: var(--color-text-primary); }
 .contact-choice-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .contact-choice-close {
   position: absolute;
@@ -92,5 +94,5 @@
 }
 @media (max-width: 767px) {
   .contact-fields { grid-template-columns: minmax(0, 1fr); }
-  .header-controls { width: 100%; }
+  .header-controls { width: 100%; justify-content: center; }
 }
